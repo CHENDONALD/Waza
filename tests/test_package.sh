@@ -30,6 +30,8 @@ for required in \
   skills/health/scripts/check-maintainability.sh \
   skills/health/scripts/check-verifier-output.sh \
   skills/health/scripts/conversation_audit.py \
+  skills/health/scripts/guidance_budget.py \
+  skills/health/scripts/guidance_probe.py \
   skills/health/scripts/read_skill_description.py \
   skills/health/scripts/run-health.ps1 \
   skills/health/scripts/scan_skill_security.py \
@@ -45,6 +47,8 @@ for forbidden in \
   package.json \
   packaging.allowlist \
   scripts/check_routing_drift.py \
+  scripts/check_evals.py \
+  scripts/zh_tone_lint.py \
   scripts/verify_skills.py \
   scripts/verify-skills.sh \
   scripts/build_metadata.py \
@@ -57,7 +61,7 @@ for forbidden in \
     echo "forbidden file leaked into package: $forbidden"; exit 1
   fi
 done
-if grep -qE '^(docs|tests|\.github|\.claude-plugin|\.codex-plugin|\.agents|plugins)/' "$tmpdir/manifest"; then
+if grep -qE '^(docs|tests|evals|\.github|\.claude-plugin|\.codex-plugin|\.agents|plugins)/' "$tmpdir/manifest"; then
   echo "forbidden directory leaked into package"; exit 1
 fi
 
